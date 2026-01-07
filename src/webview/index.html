@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src {{CSP_SOURCE}} data: http: https:; style-src {{CSP_SOURCE}} 'unsafe-inline'; script-src 'nonce-{{NONCE}}';"
+    />
+    <title>Browser Capture</title>
+    <link rel="stylesheet" href="{{STYLE_URI}}" />
+  </head>
+  <body>
+    <div class="panel">
+      <div class="card">
+        <div class="toolbar">
+          <button id="backBtn" class="icon-button" disabled aria-label="Back">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M12.5 4L6.5 10L12.5 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="forwardBtn" class="icon-button" disabled aria-label="Forward">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M7.5 4L13.5 10L7.5 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="refreshBtn" class="icon-button" disabled aria-label="Refresh">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M4 10a6 6 0 0 1 10.2-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14.2 3.5H16.5V5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 10a6 6 0 0 1-10.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5.8 16.5H3.5V14.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <input id="urlInput" type="text" placeholder="Enter a URL and press Enter" />
+          <div class="tab-picker">
+            <button id="tabToggle" class="tab-toggle" aria-label="Select tab">
+              <img id="tabIcon" alt="" />
+            </button>
+            <div id="tabMenu" class="tab-menu hidden"></div>
+          </div>
+        </div>
+        <div class="viewer" id="viewer" tabindex="0">
+          <img id="frame" alt="Waiting for capture" draggable="false" />
+        </div>
+      </div>
+    </div>
+    <script nonce="{{NONCE}}" src="{{SCRIPT_URI}}"></script>
+  </body>
+</html>

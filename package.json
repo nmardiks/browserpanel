@@ -1,0 +1,28 @@
+{
+  "name": "browser-panel",
+  "displayName": "Browser Panel",
+  "description": "Remote-control Chrome via a live capture panel in VS Code.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:browserPanel.open"
+  ],
+  "main": "./src/extension.js",
+  "dependencies": {
+    "ws": "^8.17.0"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "browserPanel.open",
+        "title": "Browser Capture Panel"
+      }
+    ]
+  }
+}
